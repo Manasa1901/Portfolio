@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   DESIGN TOKENS
+   A dev/competitive-programmer portfolio. The visual language
+   borrows from an IDE: void backgrounds, glass panels, hairline
+   borders, a prompt-style ">" instead of numbered markers, and
+   a signature terminal window component.
+   ============================================================ */
+
+:root {
+  /* Surfaces */
+  --bg-void: #060814;
+  --bg-surface: #0a0d1c;
+  --bg-elevated: #11152a;
+  --bg-elevated-2: #161b35;
+
+  /* Glass */
+  --glass-bg: rgba(17, 21, 42, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Accents — blue/purple gradient family */
+  --accent-indigo: #6d5dfc;
+  --accent-indigo-2: #4f6dfb;
+  --accent-violet: #b14ef0;
+  --accent-violet-2: #8b5cf6;
+
+  /* Signature accent — used sparingly for "live" states, the
+     terminal cursor, success badges. Keeps the terminal motif
+     legible against the blue/violet field. */
+  --accent-mint: #43e5c5;
+  --accent-amber: #f5b962;
+
+  /* Ink */
+  --ink-100: #f5f6fd;
+  --ink-300: #c7cae3;
+  --ink-500: #8b91b0;
+  --ink-700: #565c7c;
+
+  --radius: 0.85rem;
+
+  /* shadcn-compatible aliases */
+  --background: var(--bg-void);
+  --foreground: var(--ink-100);
+  --card: var(--bg-elevated);
+  --card-foreground: var(--ink-100);
+  --popover: var(--bg-elevated-2);
+  --popover-foreground: var(--ink-100);
+  --primary: var(--accent-indigo);
+  --primary-foreground: #ffffff;
+  --secondary: var(--bg-elevated-2);
+  --secondary-foreground: var(--ink-100);
+  --muted: var(--bg-elevated);
+  --muted-foreground: var(--ink-500);
+  --accent: var(--accent-violet);
+  --accent-foreground: #ffffff;
+  --destructive: #f15b6c;
+  --border: var(--glass-border);
+  --input: var(--glass-border-strong);
+  --ring: var(--accent-indigo-2);
+}
+
+@theme inline {
+  --color-bg-void: var(--bg-void);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-elevated-2: var(--bg-elevated-2);
+
+  --color-glass-bg: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
+
+  --color-accent-indigo: var(--accent-indigo);
+  --color-accent-indigo-2: var(--accent-indigo-2);
+  --color-accent-violet: var(--accent-violet);
+  --color-accent-violet-2: var(--accent-violet-2);
+  --color-accent-mint: var(--accent-mint);
+  --color-accent-amber: var(--accent-amber);
+
+  --color-ink-100: var(--ink-100);
+  --color-ink-300: var(--ink-300);
+  --color-ink-500: var(--ink-500);
+  --color-ink-700: var(--ink-700);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-sm: calc(var(--radius) - 0.35rem);
+  --radius-md: calc(var(--radius) - 0.15rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.4rem);
+
+  --animate-blink: blink 1.1s step-end infinite;
+  --animate-float-slow: float-slow 9s ease-in-out infinite;
+  --animate-float-slower: float-slow 13s ease-in-out infinite;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-glow-pulse: glow-pulse 4s ease-in-out infinite;
+}
+
+/* Light theme is offered via the toggle, but this portfolio's
+   identity is dark-first per brief — light mode shifts surfaces
+   up while preserving the same accent system. */
+.light {
+  --bg-void: #f6f6fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-elevated-2: #f0f1f9;
+
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(20, 20, 40, 0.08);
+  --glass-border-strong: rgba(20, 20, 40, 0.14);
+
+  --ink-100: #11132a;
+  --ink-300: #3a3e5c;
+  --ink-500: #696e8f;
+  --ink-700: #9498b5;
+
+  --background: var(--bg-void);
+  --foreground: var(--ink-100);
+  --card: var(--bg-elevated);
+  --card-foreground: var(--ink-100);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink-100);
+  --secondary: #eef0fb;
+  --secondary-foreground: var(--ink-100);
+  --muted: #eef0fb;
+  --muted-foreground: var(--ink-500);
+  --border: var(--glass-border);
+  --input: var(--glass-border-strong);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(109, 93, 252, 0.18), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 10%, rgba(177, 78, 240, 0.12), transparent);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: var(--accent-indigo);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-indigo-2);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono-ui {
+    font-family: var(--font-mono);
+  }
+
+  /* Glassmorphism surface used across cards, nav, terminal chrome */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+  }
+  .glass-strong {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border-strong);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(115deg, var(--accent-indigo-2) 10%, var(--accent-violet) 60%, var(--accent-violet-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .border-gradient {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box,
+      linear-gradient(135deg, var(--accent-indigo), var(--accent-violet)) border-box;
+  }
+
+  .grid-overlay {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(14px, -22px) rotate(6deg); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
